@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090d10">
+  <meta name="description" content="BOOMING BULLS — independent stock market education and financial awareness for learners across India.">
+  <title>BOOMING BULLS | Stock Market Education</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1508070817878154');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1508070817878154&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d10;
+      --panel: rgba(20, 28, 31, .84);
+      --line: rgba(213, 239, 219, .13);
+      --muted: #a8b5af;
+      --text: #f2f6f2;
+      --lime: #c6f36a;
+      --mint: #82d9b1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 14% 14%, rgba(105, 190, 126, .16), transparent 38%),
+        radial-gradient(ellipse at 88% 83%, rgba(192, 232, 90, .11), transparent 34%),
+        linear-gradient(145deg, #080c0f 0%, #10191a 55%, #0b1012 100%);
+    }
+
+    .page {
+      min-height: 100svh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: max(16px, env(safe-area-inset-top)) 18px max(14px, env(safe-area-inset-bottom));
+      position: relative;
+      isolation: isolate;
+    }
+
+    .page::before, .page::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: .17;
+      pointer-events: none;
+    }
+
+    .page::before { background: #9ce76f; top: 4%; left: -100px; }
+    .page::after { background: #4dbd9a; right: -100px; bottom: 2%; }
+
+    .card {
+      width: min(100%, 420px);
+      padding: clamp(22px, 5vh, 38px) clamp(20px, 6vw, 34px) 20px;
+      text-align: center;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(27, 39, 39, .9), var(--panel));
+      box-shadow: 0 24px 80px rgba(0,0,0,.42), inset 0 1px rgba(255,255,255,.04);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .brand-mark {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 13px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 1px solid rgba(198,243,106,.65);
+      background: radial-gradient(circle at 35% 25%, #334331, #121c19 70%);
+      color: var(--lime);
+      font-size: 21px;
+      font-weight: 850;
+      letter-spacing: -1.5px;
+      box-shadow: 0 0 28px rgba(198,243,106,.18), inset 0 0 18px rgba(198,243,106,.08);
+    }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--mint);
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(27px, 8vw, 36px);
+      line-height: 1.02;
+      letter-spacing: -.055em;
+      font-weight: 850;
+    }
+
+    h1 span { color: var(--lime); }
+
+    .intro {
+      max-width: 330px;
+      margin: 12px auto 18px;
+      color: #c5cfca;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin: 0 auto 20px;
+    }
+
+    .topics span {
+      padding: 7px 10px;
+      border: 1px solid rgba(219,238,220,.12);
+      border-radius: 99px;
+      background: rgba(255,255,255,.035);
+      color: #dce6df;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .02em;
+    }
+
+    .cta {
+      display: flex;
+      min-height: 54px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      border: 0;
+      border-radius: 15px;
+      background: linear-gradient(100deg, #d2f787, #a7e487);
+      color: #132015;
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.2;
+      font-weight: 850;
+      letter-spacing: .035em;
+      box-shadow: 0 8px 28px rgba(174,229,112,.2);
+      transition: transform .16s ease, filter .16s ease;
+    }
+
+    .cta:hover { filter: brightness(1.05); transform: translateY(-1px); }
+    .cta:active { transform: translateY(1px); }
+    .cta:focus-visible, button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+
+    .arrow { font-size: 18px; line-height: 1; }
+
+    .under-cta {
+      margin: 10px 0 15px;
+      color: #b3beb7;
+      font-size: 10px;
+      letter-spacing: .04em;
+    }
+
+    .disclaimer {
+      margin: 0;
+      padding: 11px 12px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 12px;
+      background: rgba(0,0,0,.16);
+      color: #bac4be;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .disclaimer strong { color: #e1e9e3; }
+
+    .legal-links {
+      display: flex;
+      justify-content: center;
+      gap: 17px;
+      margin-top: 14px;
+    }
+
+    .legal-links button {
+      padding: 3px 0;
+      border: 0;
+      background: transparent;
+      color: #aebbb3;
+      font: inherit;
+      font-size: 10px;
+      text-decoration: underline;
+      text-decoration-color: rgba(174,187,179,.45);
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .legal-links button:hover { color: var(--lime); }
+
+    .legal-dialog {
+      width: min(92vw, 620px);
+      max-height: min(84dvh, 760px);
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid rgba(213,239,219,.18);
+      border-radius: 20px;
+      background: #11191a;
+      color: var(--text);
+      box-shadow: 0 24px 90px rgba(0,0,0,.65);
+    }
+
+    .legal-dialog::backdrop {
+      background: rgba(2,6,7,.76);
+      backdrop-filter: blur(5px);
+    }
+
+    .legal-head {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(17,25,26,.96);
+    }
+
+    .legal-head strong { font-size: 14px; letter-spacing: .02em; }
+
+    .close {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: #1d2928;
+      color: var(--text);
+      font-size: 19px;
+      cursor: pointer;
+    }
+
+    .legal-body {
+      max-height: calc(min(84dvh, 760px) - 65px);
+      padding: 17px 20px 24px;
+      overflow: auto;
+      text-align: left;
+      overscroll-behavior: contain;
+    }
+
+    .legal-body h2 {
+      margin: 0 0 12px;
+      color: var(--lime);
+      font-size: 20px;
+    }
+
+    .legal-body h3 {
+      margin: 20px 0 6px;
+      color: #eaf1eb;
+      font-size: 14px;
+    }
+
+    .legal-body p, .legal-body li {
+      color: #c1cbc4;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .legal-body p { margin: 7px 0; }
+    .legal-body ul { padding-left: 20px; }
+    .legal-body a { color: var(--lime); }
+
+    @media (max-height: 700px) {
+      .card { padding-top: 16px; padding-bottom: 14px; border-radius: 23px; }
+      .brand-mark { width: 54px; height: 54px; margin-bottom: 9px; }
+      .intro { margin-top: 9px; margin-bottom: 13px; font-size: 13px; }
+      .topics { margin-bottom: 14px; }
+      .under-cta { margin-bottom: 11px; }
+      .disclaimer { padding: 8px 10px; }
+      .legal-links { margin-top: 10px; }
+    }
+
+    @media (max-width: 360px) {
+      .page { padding-left: 12px; padding-right: 12px; }
+      .card { padding-left: 17px; padding-right: 17px; }
+      .intro { font-size: 13px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="card" aria-labelledby="brand-title">
+      <div class="brand-mark" aria-label="Booming Bulls logo">BB</div>
+      <p class="eyebrow">Stock Market Learning · India</p>
+      <h1 id="brand-title">BOOMING <span>BULLS</span></h1>
+
+      <p class="intro">
+        Build your understanding of stock market concepts through clear,
+        beginner-friendly educational content and financial awareness.
+      </p>
+
+      <div class="topics" aria-label="Learning topics">
+        <span>Market Basics</span>
+        <span>Financial Literacy</span>
+        <span>Risk Awareness</span>
+      </div>
+
+      <a
+        class="cta"
+        id="join-button"
+        href="https://t.me/+0i2nUoiES501MDg1"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>JOIN FREE TELEGRAM CHANNEL</span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <p class="under-cta">Educational community · Join only if it suits you</p>
+
+      <p class="disclaimer">
+        <strong>Risk notice:</strong> For education and awareness only. This is
+        not investment advice or a recommendation to buy or sell securities.
+        Markets involve risk; there are no guaranteed returns.
+      </p>
+
+      <nav class="legal-links" aria-label="Legal information">
+        <button type="button" data-section="privacy">Privacy</button>
+        <button type="button" data-section="terms">Terms</button>
+        <button type="button" data-section="disclaimer">Disclaimer</button>
+      </nav>
+    </section>
+  </main>
+
+  <dialog class="legal-dialog" id="legal-dialog" aria-labelledby="dialog-title">
+    <div class="legal-head">
+      <strong id="dialog-title">BOOMING BULLS · Legal information</strong>
+      <button class="close" type="button" aria-label="Close legal information">×</button>
+    </div>
+
+    <div class="legal-body">
+      <section id="privacy">
+        <h2>Privacy Policy</h2>
+        <p><strong>Last updated: 30 November 2026</strong></p>
+        <p>
+          This notice explains how the BOOMING BULLS landing page handles
+          information when you visit it or choose to open our Telegram community.
+        </p>
+        <h3>Information and website measurement</h3>
+        <p>
+          This page uses Meta Pixel to measure page visits and, when you click
+          the Telegram button, that button interaction. Meta may receive or
+          process information such as browser, device, and page activity data
+          under its own terms and privacy policy. We do not ask for your
+          financial account details, passwords, payment information, or
+          government identification on this page.
+        </p>
+        <h3>Telegram and third-party services</h3>
+        <p>
+          The join button opens a Telegram invite link. If you use Telegram,
+          Telegram's own terms and privacy practices apply. We do not control
+          how Telegram handles information you provide there.
+        </p>
+        <h3>Use and retention</h3>
+        <p>
+          Page interaction data may be used to understand general page
+          performance and improve the educational experience. Meta may retain
+          data according to its own policies. This page does not provide a
+          direct form for submitting personal information.
+        </p>
+        <h3>Your choices</h3>
+        <p>
+          You can choose not to click the invite link. Browser settings and
+          available privacy tools may help limit cookies or tracking, although
+          disabling some technologies may affect measurement.
+        </p>
+        <h3>Children</h3>
+        <p>
+          This community page is intended for adults. It is not designed to
+          collect information from children.
+        </p>
+        <h3>Contact and policy changes</h3>
+        <p>
+          For a privacy question, contact the BOOMING BULLS community
+          administrator through the linked Telegram community. This policy may
+          be updated as the page or its practices change; the latest version
+          should be published here.
+        </p>
+      </section>
+
+      <section id="terms">
+        <h2>Terms of Use</h2>
+        <p><strong>Last updated: 30 November 2026</strong></p>
+        <h3>Purpose of the page</h3>
+        <p>
+          BOOMING BULLS shares general stock market education and financial
+          awareness. Content is provided for learning purposes and does not
+          take account of any person's objectives, finances, or risk tolerance.
+        </p>
+        <h3>No advisory or execution service</h3>
+        <p>
+          Nothing on this page or in the educational community is an offer,
+          solicitation, personalized investment recommendation, or promise to
+          provide investment advisory services. Do your own research and
+          consider consulting a SEBI-registered investment adviser for
+          investment advice suited to your circumstances.
+        </p>
+        <h3>Market risk and user responsibility</h3>
+        <p>
+          Securities markets are subject to market risks, including loss of
+          capital. You are responsible for your own decisions and should assess
+          relevant information and risks before acting. Past performance, if
+          discussed elsewhere, does not assure future results.
+        </p>
+        <h3>Community and third-party links</h3>
+        <p>
+          Telegram is a third-party service and may have separate rules,
+          availability, and privacy practices. We may update, suspend, or
+          discontinue this page or community access. Do not post confidential
+          account details or credentials in any community.
+        </p>
+        <h3>Acceptable use</h3>
+        <p>
+          Do not misuse the page, attempt to disrupt it, impersonate another
+          person, or use the community to share unlawful or misleading content.
+        </p>
+        <h3>Changes</h3>
+        <p>
+          These terms may be revised when the page or applicable requirements
+          change. Continued use after an update means you have had the
+          opportunity to review the current terms.
+        </p>
+      </section>
+
+      <section id="disclaimer">
+        <h2>Educational Disclaimer</h2>
+        <p>
+          BOOMING BULLS content is intended solely for general educational and
+          awareness purposes. It is not investment, financial, legal, tax, or
+          accounting advice, and it is not a recommendation to buy, sell, or
+          hold any security or financial product.
+        </p>
+        <p>
+          Examples or general market discussions may be incomplete or become
+          outdated. No accuracy, completeness, suitability, or outcome is
+          guaranteed. You should independently verify information and consider
+          your own circumstances and risk tolerance before making a financial
+          decision.
+        </p>
+        <p>
+          Investing and trading can result in losses, including loss of the
+          entire amount invested. There are no assured profits, returns,
+          accuracy levels, or loss-free outcomes. Consult a SEBI-registered
+          investment adviser for personalized advice.
+        </p>
+      </section>
+    </div>
+  </dialog>
+
+  <script>
+    const legalDialog = document.getElementById("legal-dialog");
+    const legalBody = legalDialog.querySelector(".legal-body");
+
+    document.querySelectorAll("[data-section]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const section = document.getElementById(button.dataset.section);
+        if (!legalDialog.open) legalDialog.showModal();
+        legalBody.scrollTop = section.offsetTop - legalBody.offsetTop;
+      });
+    });
+
+    legalDialog.querySelector(".close").addEventListener("click", () => {
+      legalDialog.close();
+    });
+
+    legalDialog.addEventListener("click", (event) => {
+      if (event.target === legalDialog) legalDialog.close();
+    });
+
+    document.getElementById("join-button").addEventListener("click", () => {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Subscribe");
+      }
+    });
+  </script>
+</body>
+</html>
