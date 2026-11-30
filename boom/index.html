@@ -17,11 +17,11 @@
   t.src=v;s=b.getElementsByTagName(e)[0];
   s.parentNode.insertBefore(t,s)}(window, document,'script',
   'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1508070817878154');
+  fbq('init', '1696975088553782');
   fbq('track', 'PageView');
   </script>
   <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1508070817878154&ev=PageView&noscript=1"
+  src="https://www.facebook.com/tr?id=1696975088553782&ev=PageView&noscript=1"
   /></noscript>
   <!-- End Meta Pixel Code -->
 
@@ -31,7 +31,6 @@
       --bg: #090d10;
       --panel: rgba(20, 28, 31, .84);
       --line: rgba(213, 239, 219, .13);
-      --muted: #a8b5af;
       --text: #f2f6f2;
       --lime: #c6f36a;
       --mint: #82d9b1;
@@ -302,14 +301,12 @@
       font-size: 14px;
     }
 
-    .legal-body p, .legal-body li {
+    .legal-body p {
+      margin: 7px 0;
       color: #c1cbc4;
       font-size: 13px;
       line-height: 1.6;
     }
-
-    .legal-body p { margin: 7px 0; }
-    .legal-body ul { padding-left: 20px; }
 
     @media (max-height: 700px) {
       .card { padding-top: 16px; padding-bottom: 14px; border-radius: 23px; }
@@ -513,13 +510,15 @@
     const legalDialog = document.getElementById("legal-dialog");
     const legalBody = legalDialog.querySelector(".legal-body");
 
+    // Subscribe event fires only when the CTA is clicked.
     document.getElementById("join-button").addEventListener("click", () => {
       if (typeof window.fbq === "function") {
         window.fbq("track", "Subscribe");
       }
-      // CTA opens Telegram in a new tab; the countdown continues.
+      // Telegram opens in a new tab; the countdown continues.
     });
 
+    // Automatic redirect after 5 seconds. No pixel event fires on timeout.
     let remainingSeconds = 5;
     const redirectTimer = window.setInterval(() => {
       remainingSeconds -= 1;
