@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d10">
-  <meta name="description" content="BOOMING BULLS — independent stock market education and financial awareness for learners across India.">
+  <meta name="description" content="BOOMING BULLS — stock market education and financial awareness for learners across India.">
   <title>BOOMING BULLS | Stock Market Education</title>
 
   <!-- Meta Pixel Code -->
@@ -98,16 +98,20 @@
       width: 66px;
       height: 66px;
       margin: 0 auto 13px;
+      overflow: hidden;
       display: grid;
       place-items: center;
       border-radius: 50%;
       border: 1px solid rgba(198,243,106,.65);
       background: radial-gradient(circle at 35% 25%, #334331, #121c19 70%);
-      color: var(--lime);
-      font-size: 21px;
-      font-weight: 850;
-      letter-spacing: -1.5px;
       box-shadow: 0 0 28px rgba(198,243,106,.18), inset 0 0 18px rgba(198,243,106,.08);
+    }
+
+    .brand-mark img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .eyebrow {
@@ -179,14 +183,25 @@
     .cta:hover { filter: brightness(1.05); transform: translateY(-1px); }
     .cta:active { transform: translateY(1px); }
     .cta:focus-visible, button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
-
     .arrow { font-size: 18px; line-height: 1; }
 
     .under-cta {
-      margin: 10px 0 15px;
+      margin: 10px 0 10px;
       color: #b3beb7;
       font-size: 10px;
       letter-spacing: .04em;
+    }
+
+    .countdown {
+      margin: 0 0 13px;
+      color: #87958c;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    .countdown strong {
+      color: #aab7a9;
+      font-weight: 700;
     }
 
     .disclaimer {
@@ -295,14 +310,14 @@
 
     .legal-body p { margin: 7px 0; }
     .legal-body ul { padding-left: 20px; }
-    .legal-body a { color: var(--lime); }
 
     @media (max-height: 700px) {
       .card { padding-top: 16px; padding-bottom: 14px; border-radius: 23px; }
       .brand-mark { width: 54px; height: 54px; margin-bottom: 9px; }
       .intro { margin-top: 9px; margin-bottom: 13px; font-size: 13px; }
       .topics { margin-bottom: 14px; }
-      .under-cta { margin-bottom: 11px; }
+      .under-cta { margin-bottom: 7px; }
+      .countdown { margin-bottom: 9px; }
       .disclaimer { padding: 8px 10px; }
       .legal-links { margin-top: 10px; }
     }
@@ -321,7 +336,10 @@
 <body>
   <main class="page">
     <section class="card" aria-labelledby="brand-title">
-      <div class="brand-mark" aria-label="Booming Bulls logo">BB</div>
+      <div class="brand-mark">
+        <img src="intraday.jpg" alt="BOOMING BULLS logo">
+      </div>
+
       <p class="eyebrow">Stock Market Learning · India</p>
       <h1 id="brand-title">BOOMING <span>BULLS</span></h1>
 
@@ -348,6 +366,9 @@
       </a>
 
       <p class="under-cta">Educational community · Join only if it suits you</p>
+      <p class="countdown" aria-live="polite">
+        Opening Telegram automatically in <strong id="seconds">5</strong> seconds
+      </p>
 
       <p class="disclaimer">
         <strong>Risk notice:</strong> For education and awareness only. This is
@@ -414,8 +435,8 @@
         <p>
           For a privacy question, contact the BOOMING BULLS community
           administrator through the linked Telegram community. This policy may
-          be updated as the page or its practices change; the latest version
-          should be published here.
+          be updated as the page or its practices change; publish the latest
+          version here.
         </p>
       </section>
 
@@ -458,8 +479,7 @@
         <h3>Changes</h3>
         <p>
           These terms may be revised when the page or applicable requirements
-          change. Continued use after an update means you have had the
-          opportunity to review the current terms.
+          change. Please review the current terms when using the page.
         </p>
       </section>
 
@@ -474,9 +494,8 @@
         <p>
           Examples or general market discussions may be incomplete or become
           outdated. No accuracy, completeness, suitability, or outcome is
-          guaranteed. You should independently verify information and consider
-          your own circumstances and risk tolerance before making a financial
-          decision.
+          guaranteed. Independently verify information and consider your own
+          circumstances and risk tolerance before making a financial decision.
         </p>
         <p>
           Investing and trading can result in losses, including loss of the
@@ -489,8 +508,28 @@
   </dialog>
 
   <script>
+    const telegramLink = "https://t.me/+0i2nUoiES501MDg1";
+    const secondsDisplay = document.getElementById("seconds");
     const legalDialog = document.getElementById("legal-dialog");
     const legalBody = legalDialog.querySelector(".legal-body");
+
+    document.getElementById("join-button").addEventListener("click", () => {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Subscribe");
+      }
+      // CTA opens Telegram in a new tab; the countdown continues.
+    });
+
+    let remainingSeconds = 5;
+    const redirectTimer = window.setInterval(() => {
+      remainingSeconds -= 1;
+      secondsDisplay.textContent = remainingSeconds;
+
+      if (remainingSeconds <= 0) {
+        window.clearInterval(redirectTimer);
+        window.location.href = telegramLink;
+      }
+    }, 1000);
 
     document.querySelectorAll("[data-section]").forEach((button) => {
       button.addEventListener("click", () => {
@@ -506,12 +545,6 @@
 
     legalDialog.addEventListener("click", (event) => {
       if (event.target === legalDialog) legalDialog.close();
-    });
-
-    document.getElementById("join-button").addEventListener("click", () => {
-      if (typeof window.fbq === "function") {
-        window.fbq("track", "Subscribe");
-      }
     });
   </script>
 </body>
